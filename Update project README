@@ -1,37 +1,72 @@
-🕵️ Cyber Detective – Interactive Mystery Platform
+ 🕵️ Cyber Detective – Interactive Mystery Platform
 
-An interactive mystery-solving web application where users investigate cases, analyze clues, and identify suspects.
+An interactive mystery-solving web application where users investigate cases, analyze clues, and solve mysteries using logical thinking.
 
-Features
+🌐 Live Demo
+
+"🚀 Play Cyber Detective" (https://charishma-hub.github.io/cyber-detective/)
+
+📌 About the Project
+
+Cyber Detective is a web-based interactive mystery platform where users explore mystery cases, examine clues, analyze suspects, and solve mysteries.
+
+✨ Features
 
 - Three interactive mystery cases
 - Clue-based investigation
-- Multiple suspect choices
-- Instant answer feedback
-- Simple and responsive interface
+- Multiple-choice questions
+- Suspect analysis
+- Instant feedback
+- User-friendly interface
 
-Technologies Used
+🔍 Mystery Cases
+
+1. The Missing Necklace
+2. The Office Mystery
+3. The Library Secret
+
+🛠️ Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
 
-## Live Demo
+🎯 Project Objectives
 
-[Open Cyber Detective](https://charishma-hub.github.io/cyber-detective/)
+- Improve logical thinking and problem-solving skills.
+- Practice frontend web development.
+- Create an interactive browser-based application.
 
-How to Use
+🚀 How to Use
 
-1. Open the live demo.
-2. Choose a mystery case.
-3. Read the clues carefully.
-4. Select your suspect.
-5. Submit your answer to reveal the result.
+1. Open the Live Demo.
+2. Select a mystery case.
+3. Read the case details.
+4. Analyze the clues.
+5. Choose your answer.
+6. View the result.
 
-Project Purpose
+💻 Project Information
 
-Created as a beginner-friendly web development project to practise JavaScript logic, user interaction, and responsive web design.
+- Project Name: Cyber Detective
+- Project Type: Web-Based Application
+- Development: Frontend
+- Status: Live
+
+👩‍💻 Developer
+
+Charishma
+
+B.Tech – Computer Science and Engineering
+
+🔗 My GitHub Profile
+
+"Visit My GitHub Profile" (https://github.com/Charishma-hub)
+
+📁 Project Repository
+
+"View Cyber Detective Repository" (https://github.com/Charishma-hub/cyber-detective)
 
 ---
 
-Developed as a student portfolio project.
+⭐ Thank you for exploring Cyber Detective!
