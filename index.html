@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Detective</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+
+header {
+  padding: 20px 7%;
+  background: #151f33;
+  color: #67e8f9;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 20px;
+  background: linear-gradient(135deg, #164e63, #312e81);
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.hero p {
+  color: #dbeafe;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #151f33;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.card .emoji {
+  font-size: 45px;
+}
+
+.card p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+button {
+  background: #0891b2;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #0e7490;
+}
+
+.game {
+  display: none;
+  margin-top: 30px;
+  background: #151f33;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.clue {
+  background: #25344c;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+}
+
+.option {
+  display: block;
+  background: #25344c;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option.selected {
+  background: #164e63;
+  border-color: #67e8f9;
+}
+
+#feedback {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+}
+
+@media(max-width: 500px) {
+  .hero h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>🔎 CYBER DETECTIVE</header>
+
+<section class="hero">
+  <h1>Think Like a Detective</h1>
+  <p>Discover clues. Investigate suspects. Solve mysteries.</p>
+  <h3>3 Mystery Cases Await You!</h3>
+</section>
+
+<main class="container">
+
+<h2>Available Case Files</h2>
+
+<div class="cases">
+
+<div class="card">
+<div class="emoji">💎</div>
+<h3>The Missing Necklace</h3>
+<p>Investigate a mysterious disappearance in a locked room.</p>
+<button onclick="openCase(0)">Investigate</button>
+</div>
+
+<div class="card">
+<div class="emoji">💻</div>
+<h3>The Office Mystery</h3>
+<p>Find out who is giving a false account of an office incident.</p>
+<button onclick="openCase(1)">Investigate</button>
+</div>
+
+<div class="card">
+<div class="emoji">📚</div>
+<h3>The Library Secret</h3>
+<p>A rare book has disappeared. Examine the evidence.</p>
+<button onclick="openCase(2)">Investigate</button>
+</div>
+
+</div>
+
+<section class="game" id="game">
+
+<h2 id="title"></h2>
+<p id="description"></p>
+
+<h3>🔍 Evidence and Clues</h3>
+<div id="clues"></div>
+
+<h3>Who is responsible?</h3>
+<div id="options"></div>
+
+<button onclick="submitAnswer()">Submit Answer</button>
+
+<p id="feedback"></p>
+
+<button onclick="closeCase()">Back to Cases</button>
+
+</section>
+
+</main>
+
+<footer>
+<p>Cyber Detective © 2026</p>
+<p>Built with HTML, CSS and JavaScript</p>
+</footer>
+
+<script>
+
+const cases = [
+{
+title: "The Missing Necklace",
+description: "A valuable necklace disappeared from a locked room.",
+clues: [
+"A muddy footprint was found near the window.",
+"The room was locked from the inside.",
+"The gardener was outside during the rain."
+],
+suspects: ["Alex - Guest", "Robin - Gardener", "Jordan - Owner"],
+answer: 1,
+explanation: "Robin is the intended suspect based on the outdoor footprint clue."
+},
+{
+title: "The Office Mystery",
+description: "An important document disappeared from an office.",
+clues: [
+"The office clock stopped at 3 PM.",
+"The security log recorded an entry at 3:15 PM.",
+"One employee claimed nobody entered after 2:30 PM."
+],
+suspects: ["Maya - Designer", "Sam - Manager", "Leo - Assistant"],
+answer: 2,
+explanation: "Leo is the intended suspect because his statement conflicts with the security log."
+},
+{
+title: "The Library Secret",
+description: "A rare book disappeared from a library.",
+clues: [
+"The register shows three visitors.",
+"A bookmark was found near the reading table.",
+"One visitor denied entering the reading area."
+],
+suspects: ["Nina - Student", "David - Visitor", "Riya - Librarian"],
+answer: 0,
+explanation: "Nina is the intended suspect based on the contradiction in her statement."
+}
+];
+
+let current = null;
+let selected = null;
+let completed = [];
+
+function openCase(index) {
+
+current = cases[index];
+selected = null;
+
+document.getElementById("game").style.display = "block";
+
+document.getElementById("title").textContent = current.title;
+document.getElementById("description").textContent = current.description;
+
+document.getElementById("clues").innerHTML =
+current.clues.map((c, i) =>
+`<div class="clue">Clue ${i + 1}: ${c}</div>`
+).join("");
+
+document.getElementById("options").innerHTML =
+current.suspects.map((s, i) =>
+`<div class="option" onclick="selectOption(${i}, this)">${s}</div>`
+).join("");
+
+document.getElementById("feedback").textContent = "";
+
+document.getElementById("game").scrollIntoView({
+behavior: "smooth"
+});
+}
+
+function selectOption(index, element) {
+
+selected = index;
+
+document.querySelectorAll(".option").forEach(o => {
+o.classList.remove("selected");
+});
+
+element.classList.add("selected");
+
+}
+
+function submitAnswer() {
+
+if (selected === null) {
+document.getElementById("feedback").textContent =
+"Please select a suspect first!";
+return;
+}
+
+if (completed.includes(current.title)) {
+document.getElementById("feedback").textContent =
+"This case has already been completed.";
+return;
+}
+
+if (selected === current.answer) {
+
+completed.push(current.title);
+
+document.getElementById("feedback").textContent =
+"🎉 Correct! Case solved! " + current.explanation;
+
+} else {
+
+document.getElementById("feedback").textContent =
+"❌ Incorrect. Examine the clues and try another case.";
+
+}
+
+}
+
+function closeCase() {
+document.getElementById("game").style.display = "none";
+document.getElementById("game").scrollIntoView();
+}
+
+</script>
+
+</body>
+</html>
